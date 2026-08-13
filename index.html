@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RF-EH &middot; NSF CRII &middot; Energy Efficiency and Security of RF Energy Harvesting Wireless Networks</title>
+<meta name="description" content="Completed NSF CRII project (Award 2051356) led by Lina Pu at The University of Alabama on a nonlinear recursive energy harvesting model, optimal transmission scheduling, and the malicious energy attack threat model.">
+<meta name="author" content="Lina Pu, The University of Alabama">
+<meta property="og:title" content="Fundamental Research on Energy Efficiency and Security of RF Energy Harvesting Wireless Networks">
+<meta property="og:description" content="NSF CRII Award 2051356, completed. Rebuilding the energy harvesting model on measured nonlinearities, and the security questions that follow from them.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230c2a1a'/><path d='M56 14 32 56h16l-6 30 26-44H52z' fill='%23a3e635'/></svg>">
+
+<style>
+:root{
+  --ink:#0f1a14;
+  --body:#374440;
+  --muted:#64726b;
+  --deep-900:#06180f;
+  --deep-800:#0c2a1a;
+  --deep-700:#154029;
+  --accent:#166534;
+  --accent-bright:#a3e635;
+  --paper:#ffffff;
+  --shell:#f4f7f4;
+  --line:#e0e6e1;
+  --radius:14px;
+  --maxw:1120px;
+  --measure:72ch;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--body);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Source Serif 4",Georgia,serif;color:var(--ink);line-height:1.2;margin:0 0 .5em;font-weight:600}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+p{margin:0 0 1.1em}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.measure{max-width:var(--measure)}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--maxw);margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:18px;height:64px}
+.nav .nsf{display:flex;align-items:center;flex:0 0 auto}
+.nav .nsf img{height:38px;width:auto;display:block}
+.nav .nsf+.brand{padding-left:18px;border-left:1px solid var(--line)}
+.brand{font-family:"Source Serif 4",serif;font-weight:700;color:var(--ink);font-size:1.06rem;letter-spacing:-.01em;white-space:nowrap}
+.brand span{color:var(--accent)}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav ul a{color:var(--body);font-size:.86rem;font-weight:500;white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
+.nav ul a:hover,.nav ul a.on{color:var(--ink);border-bottom-color:var(--accent);text-decoration:none}
+
+/* ---------- hero ---------- */
+.hero{
+  background:
+    radial-gradient(1000px 500px at 84% -10%, rgba(163,230,53,.16), transparent 62%),
+    radial-gradient(720px 400px at 6% 106%, rgba(20,184,120,.20), transparent 60%),
+    linear-gradient(166deg,var(--deep-900) 0%,var(--deep-800) 52%,var(--deep-700) 100%);
+  color:#e7efe8;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:100% 46px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 40%,transparent);
+          mask-image:linear-gradient(to bottom,transparent,#000 40%,transparent)}
+.hero-in{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:74px 28px 64px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:46px;align-items:center}
+.eyebrow-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.75rem;font-weight:700;letter-spacing:.11em;
+  color:#d3f08f;border:1px solid rgba(163,230,53,.4);background:rgba(163,230,53,.10);
+  padding:7px 14px;border-radius:999px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-bright);box-shadow:0 0 0 4px rgba(163,230,53,.18)}
+.done{display:inline-flex;align-items:center;gap:7px;font-size:.75rem;font-weight:700;letter-spacing:.08em;
+  color:#c8d5cb;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);
+  padding:7px 13px;border-radius:999px}
+.done svg{width:13px;height:13px;stroke:#a3e635;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hero h1{color:#fff;font-size:clamp(1.9rem,3.9vw,2.95rem);letter-spacing:-.02em;margin-bottom:.45em;font-weight:700}
+.hero .lede{font-size:1.1rem;color:#c3d2c6;max-width:60ch;margin-bottom:26px}
+.hero .pi{font-size:.98rem;color:#e7efe8;margin-bottom:26px}
+.hero .pi strong{color:#fff}
+.hero .pi span{color:#9db0a2}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px;padding:0;list-style:none}
+.chips li{font-size:.79rem;color:#d5e2d7;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:6px 12px;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent-bright);color:#122008;
+  font-weight:600;font-size:.9rem;padding:12px 20px;border-radius:10px;border:1px solid transparent}
+.btn:hover{background:#bef264;text-decoration:none}
+.btn.ghost{background:transparent;color:#d5e2d7;border-color:rgba(255,255,255,.26)}
+.btn.ghost:hover{background:rgba(255,255,255,.08);color:#fff}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.hero-fig{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:18px}
+.hero-fig svg{width:100%;height:auto;display:block}
+.hero-fig a{display:block;background:#fff;border-radius:10px;padding:12px;line-height:0}
+.hero-fig a:hover{outline:2px solid rgba(163,230,53,.55);outline-offset:2px}
+.hero-fig img{width:100%;height:auto;display:block}
+.hero-fig figcaption{font-size:.76rem;color:#9db0a2;margin-top:12px;line-height:1.5}
+.hero-fig .zoom{color:#c3d2c6;border:1px solid rgba(255,255,255,.2);border-radius:5px;
+  padding:1px 7px;font-size:.68rem;white-space:nowrap;margin-left:2px}
+
+/* ---------- sections ---------- */
+section{padding:82px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--shell)}
+.kicker{font-size:.71rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:12px;display:block}
+h2{font-size:clamp(1.65rem,2.9vw,2.2rem);letter-spacing:-.015em;margin-bottom:.55em}
+.sub{font-size:1.06rem;color:var(--muted);max-width:66ch;margin-bottom:44px}
+h3{font-size:1.16rem;margin-bottom:.45em}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+section.alt .card{background:#fff}
+.card p:last-child{margin-bottom:0}
+.card .num{font-family:"Source Serif 4",serif;font-size:.8rem;font-weight:700;color:var(--accent);
+  letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:10px}
+
+.pull{border-left:3px solid var(--accent);padding:6px 0 6px 24px;margin:0 0 36px;
+  font-family:"Source Serif 4",serif;font-size:1.3rem;line-height:1.5;color:var(--ink);max-width:62ch}
+
+/* stat strip */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:36px 0 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.stat b{display:block;font-family:"Source Serif 4",serif;font-size:1.8rem;color:var(--deep-700);
+  line-height:1.1;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.stat span{font-size:.83rem;color:var(--muted);line-height:1.45;display:block}
+
+/* research topics */
+.obj{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px}
+.obj .badge{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;
+  background:linear-gradient(150deg,var(--deep-700),var(--deep-900));color:var(--accent-bright);margin-bottom:16px}
+.obj .badge b{font-family:"Source Serif 4",serif;font-size:1.15rem}
+.obj p{margin-bottom:0;font-size:.96rem}
+
+/* photo grid: small, uniform tiles */
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+figure.tile{margin:0;background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;
+  display:flex;flex-direction:column}
+figure.tile img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--shell)}
+figure.tile figcaption{padding:11px 13px 13px;font-size:.79rem;color:var(--muted);line-height:1.45}
+figure.tile figcaption b{display:block;color:var(--ink);font-weight:600;font-size:.84rem;margin-bottom:2px}
+
+/* publications */
+.pubs{list-style:none;padding:0;margin:0;counter-reset:pub}
+.pubs li{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 24px 20px 60px;margin-bottom:12px;position:relative}
+.pubs li::before{counter-increment:pub;content:counter(pub);position:absolute;left:22px;top:21px;
+  font-family:"Source Serif 4",serif;font-weight:700;color:var(--accent);font-size:1.02rem}
+.pubs .t{font-family:"Source Serif 4",serif;font-size:1.04rem;font-weight:600;color:var(--ink);
+  display:block;margin-bottom:5px;line-height:1.35}
+.pubs .a{font-size:.9rem;color:var(--body);display:block;margin-bottom:3px}
+.pubs .a em{font-style:normal;color:var(--ink);font-weight:600;border-bottom:2px solid rgba(22,101,52,.3)}
+.pubs .v{font-size:.86rem;color:var(--muted);display:block}
+.pubs .links{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-block;font-size:.73rem;font-weight:600;letter-spacing:.03em;padding:4px 10px;
+  border-radius:6px;background:var(--shell);border:1px solid var(--line);color:var(--body)}
+a.tag:hover{background:#eaf5ea;border-color:var(--accent);color:var(--accent);text-decoration:none}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.person{display:grid;grid-template-columns:126px minmax(0,1fr);gap:22px;align-items:start;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.person img{width:126px;height:126px;border-radius:12px;object-fit:cover;background:var(--shell);display:block}
+.person h3{margin-bottom:2px}
+.person .role{font-size:.87rem;color:var(--accent);font-weight:600;margin-bottom:3px}
+.person .aff{font-size:.87rem;color:var(--muted);margin-bottom:12px;line-height:1.45}
+.person p{font-size:.92rem}
+.wins{list-style:none;padding:0;margin:12px 0 0}
+.wins li{position:relative;padding-left:22px;margin-bottom:7px;font-size:.89rem;line-height:1.5}
+.wins li:last-child{margin-bottom:0}
+.wins li::before{content:"";position:absolute;left:4px;top:.6em;width:6px;height:6px;
+  border-radius:2px;background:var(--accent);transform:rotate(45deg)}
+
+/* footer */
+footer{background:var(--deep-900);color:#a9bcae;padding:56px 0 40px;font-size:.9rem}
+footer h4{color:#fff;font-size:1rem;margin-bottom:.5em}
+footer a{color:var(--accent-bright)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;margin-bottom:36px}
+.ack{background:rgba(255,255,255,.05);border-left:3px solid var(--accent-bright);
+  padding:18px 22px;border-radius:0 10px 10px 0;font-size:.86rem;line-height:1.6;color:#c3d2c6}
+.foot-links{list-style:none;padding:0;margin:0}
+.foot-links li{margin-bottom:8px}
+.legal{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:.8rem;color:#7f9285;
+  display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+@media (max-width:980px){
+  .hero-in{grid-template-columns:1fr;gap:36px;padding:54px 28px 50px}
+  .grid-3,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .people{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:30px}
+}
+@media (max-width:680px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .nav-in{padding:0 20px;gap:14px}
+  .nav ul{gap:16px}
+  section{padding:58px 0}
+  .grid-2,.grid-3,.stats{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .person{grid-template-columns:1fr;gap:18px}
+  .person img{width:104px;height:104px}
+  .pubs li{padding:18px 18px 18px 52px}
+}
+@media print{ .nav,.hero::after{display:none} body{font-size:11pt} section{padding:20px 0;break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-in">
+    <a class="nsf" href="https://www.nsf.gov" target="_blank" rel="noopener"
+       aria-label="U.S. National Science Foundation">
+      <img id="nsf-logo" src="images/nsf-logo.png" alt="U.S. National Science Foundation" width="260" height="260">
+    </a>
+    <a class="brand" href="#top">RF&#8209;EH<span>.</span> <span style="font-weight:400;color:var(--muted);font-size:.85rem">NSF CRII</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#topics">Research</a></li>
+      <li><a href="#outcomes">Outcomes</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#people">People</a></li>
+      <li><a href="#outreach">Education &amp; Outreach</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="hero-in">
+    <div>
+      <div class="eyebrow-row">
+        <span class="eyebrow"><span class="dot"></span> NSF CRII &nbsp;&middot;&nbsp; AWARD 2051356</span>
+        <span class="done"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></svg> Completed</span>
+      </div>
+      <h1>Energy Efficiency and Security of RF Energy Harvesting Wireless Networks</h1>
+      <p class="lede">A device that lives on radio energy scavenged from its surroundings never needs a battery changed. But the models used to schedule its transmissions assumed a harvester that behaves linearly, and real hardware does not. This project rebuilt the model from measurements, then followed it into the security questions it exposed.</p>
+      <p class="pi"><strong>Lina Pu</strong>, Principal Investigator<br>
+      <span>Department of Computer Science, The University of Alabama</span></p>
+      <ul class="chips">
+        <li>Aug 2020 &ndash; Oct 2023</li>
+        <li>$114,922</li>
+        <li>NSF CISE / CCF &middot; CRII</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn" href="https://www.nsf.gov/awardsearch/show-award?AWD_ID=2051356" target="_blank" rel="noopener">
+          NSF Award Page
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="btn ghost" href="#publications">Publications</a>
+      </div>
+    </div>
+
+    <figure class="hero-fig">
+      <a href="images/eh-model.jpg" target="_blank" rel="noopener" title="Open the full-size figure">
+        <img src="images/eh-model.jpg" alt="Block diagram of the nonlinear recursive energy harvesting model: arrival energy passes through a nonlinear harvesting circuit with varying charging capacity to give harvested energy, which drives the transmission scheduling strategy and data transmission, while battery residual energy feeds back into harvested energy through nonlinear charging" width="2600" height="782">
+      </a>
+      <figcaption>The nonlinear recursive energy harvesting model. Arrival energy reaches the battery only through a nonlinear circuit whose charging capacity keeps moving, and what the node transmits changes the residual energy that determines how much it can harvest next. That backward path is the recursion, and conventional models leave it out. <span class="zoom">Click to enlarge</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <span class="kicker">About the Project</span>
+    <h2>The model everyone was scheduling against did not match the hardware</h2>
+
+    <p class="pull">Field experiments revealed that the standard assumptions behind energy harvesting transmission strategies would make those strategies infeasible in practical applications.</p>
+
+    <div class="measure">
+      <p>A device that scavenges radio&#8209;frequency energy from its surroundings can run semi&#8209;perpetually, with no battery ever replaced. Ambient RF power density is thin, though, so such a node has to spend what little it collects very carefully. That makes transmission scheduling the central problem of the field.</p>
+      <p>Nearly all of the scheduling literature rested on a conventional harvesting model with two convenient assumptions: that the energy harvested in an interval is a predetermined quantity independent of the battery's instantaneous state, and that the battery's maximum charging capacity is fixed. Field measurements taken by the PI showed both to be wrong. The highest voltage a supercapacitor can reach is set by the voltage multiplier's output, which tracks RF power density in the air, and maximum stored energy goes as the square of that voltage. Capacity is not a constant. It is a variable driven by the radio environment.</p>
+      <p><strong>The consequence is sharper than a simple derating.</strong> If the ambient field was strong and then weakens, the new maximum charging voltage can fall below the voltage already on the battery. The rectifier diodes conduct one way only, so the harvester collects <em>nothing at all</em> for that interval, even while incident RF power sits well above its sensitivity threshold. This is the energy clamp, and a model predicting a smooth trickle predicts the wrong thing entirely.</p>
+      <p>Two further nonlinearities compound it. Published harvester circuits all show power conversion efficiency varying nonlinearly with input power, and battery charging is itself nonlinear, which opens a feedback path most models omit: what a node transmits sets its residual energy, and residual energy determines how much it can harvest next. Offline scheduling needs to know incoming energy before it arrives, yet the schedule itself changes that energy. Rebuilding the model on those three nonlinearities, and deriving optimal transmission strategies from it, was the first and larger half of this project.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEARCH TOPICS ============ -->
+<section id="topics" class="alt">
+  <div class="wrap">
+    <span class="kicker">Research</span>
+    <h2>Two topics and a testbed</h2>
+    <p class="sub">The project was organised around two research topics, one on efficiency and one on security, supported by shared hardware.</p>
+
+    <div class="grid-3">
+      <article class="obj">
+        <span class="badge"><b>01</b></span>
+        <h3>The nonlinear recursive model</h3>
+        <p>A harvesting model built on the energy clamp, nonlinear circuit conversion, and nonlinear battery charging, and the offline and online optimal transmission strategies derived from it. The figure at the top of this page is that model: the forward path is in every conventional treatment, and the path back, from what a node transmitted through residual energy into what it can harvest next, is what this project added. It turns the scheduling problem into a nonlinear maximisation under inequality constraints.</p>
+      </article>
+      <article class="obj">
+        <span class="badge"><b>02</b></span>
+        <h3>Intelligent energy attack, and defense</h3>
+        <p>If a node's behaviour depends on how much energy it holds, whoever controls the energy has leverage over the node. The project identified the <strong>malicious energy attack</strong>, in which an adversary source deliberately charges chosen nodes so routing bends traffic through them, with no packet forged and no protocol broken. A reinforcement&#8209;learning&#8209;enabled version works from only partial knowledge of traffic distribution. Two defense mechanisms were developed against it.</p>
+      </article>
+      <article class="obj">
+        <span class="badge"><b>03</b></span>
+        <h3>An RF harvesting testbed</h3>
+        <p>Rather than resting on simulation, the project built a physical RF energy harvesting wireless network testbed. It gave the models, algorithms, and protocols somewhere to be validated against real hardware, and it is where the measurements underpinning the energy clamp came from. It also opened the way for the forked projects that followed.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OUTCOMES ============ -->
+<section id="outcomes">
+  <div class="wrap">
+    <span class="kicker">Outcomes</span>
+    <h2>What the project produced</h2>
+    <p class="sub">Summarised from the project outcomes report filed with the National Science Foundation at the close of the award.</p>
+
+    <div class="stats">
+      <div class="stat"><b>11</b><span>research papers submitted over the award</span></div>
+      <div class="stat"><b>8</b><span>published in peer&#8209;reviewed journals and conferences</span></div>
+      <div class="stat"><b>1</b><span>PhD student supported through to graduation</span></div>
+      <div class="stat"><b>2</b><span>sectors engaged: civil engineering and agriculture</span></div>
+    </div>
+
+    <div class="grid-3" style="margin-top:22px">
+      <div class="card">
+        <span class="num">Research</span>
+        <h3>Published across the top venues</h3>
+        <p>Results appeared in IEEE Transactions on Industrial Informatics, IEEE Transactions on Information Forensics and Security, and IEEE Transactions on Mobile Computing, among others.</p>
+      </div>
+      <div class="card">
+        <span class="num">Practice</span>
+        <h3>Battery&#8209;free monitoring in the field</h3>
+        <p>Collaboration across civil engineering and agriculture produced battery&#8209;free IoT devices for infrastructure condition monitoring and soil condition assessment, taking the work out of the lab and into applied settings.</p>
+      </div>
+      <div class="card">
+        <span class="num">People</span>
+        <h3>A researcher launched</h3>
+        <p>The supported PhD student earned the University of Alabama's 2023 CS Outstanding Graduate Researcher Award, graduated in 2024, and continued into a postdoctoral position.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PUBLICATIONS ============ -->
+<section id="publications" class="alt">
+  <div class="wrap">
+    <span class="kicker">Publications</span>
+    <h2>Publications</h2>
+    <p class="sub">Products of this award together with the prior work that led into it, most recent first.</p>
+
+    <ol class="pubs">
+      <li>
+        <span class="t">UAV Remotely-Powered Underground IoT for Soil Monitoring</span>
+        <span class="a">Yu Luo and <em>Lina Pu</em></span>
+        <span class="v">IEEE Transactions on Industrial Informatics, 2023.</span>
+        <span class="links"><a class="tag" href="https://doi.org/10.1109/TII.2023.3272016" target="_blank" rel="noopener">doi:10.1109/TII.2023.3272016</a></span>
+      </li>
+      <li>
+        <span class="t">CPU Frequency Scaling Optimization in Sustainable Edge Computing</span>
+        <span class="a">Yu Luo, <em>Lina Pu</em>, and Chun-Hung Liu</span>
+        <span class="v">IEEE Transactions on Sustainable Computing, 2022.</span>
+        <span class="links"><a class="tag" href="https://doi.org/10.1109/TSUSC.2022.3217970" target="_blank" rel="noopener">doi:10.1109/TSUSC.2022.3217970</a></span>
+      </li>
+      <li>
+        <span class="t">Reinforcement Learning Enabled Intelligent Energy Attack in Green IoT Networks</span>
+        <span class="a">Long Li, Yu Luo, Jing Yang, and <em>Lina Pu</em></span>
+        <span class="v">IEEE Transactions on Information Forensics and Security, 2022.</span>
+        <span class="links"><a class="tag" href="https://doi.org/10.1109/TIFS.2022.3149148" target="_blank" rel="noopener">doi:10.1109/TIFS.2022.3149148</a></span>
+      </li>
+      <li>
+        <span class="t">EC-ANC: Edge Case-Enhanced Active Noise Cancellation for True Wireless Stereo Earbuds</span>
+        <span class="a">Yu Luo and <em>Lina Pu</em></span>
+        <span class="v">IEEE/ACM Transactions on Audio, Speech, and Language Processing, vol.&nbsp;30, pp.&nbsp;1436&ndash;1447, 2022.</span>
+      </li>
+      <li>
+        <span class="t">Energy Stimulated Time Synchronization for Energy Harvesting Wireless Networks</span>
+        <span class="a">Yu Luo, <em>Lina Pu</em>, and Zheng Peng</span>
+        <span class="v">IEEE Transactions on Network Science and Engineering, pp.&nbsp;1880&ndash;1894, 2022.</span>
+      </li>
+      <li>
+        <span class="t">WUR-TS: Semi-Passive Wake-Up Radio Receiver Based Time Synchronization Method for Energy Harvesting Wireless Networks</span>
+        <span class="a">Yu Luo and <em>Lina Pu</em></span>
+        <span class="v">IEEE Transactions on Mobile Computing, vol.&nbsp;21, no.&nbsp;11, pp.&nbsp;4172&ndash;4186, 2021.</span>
+        <span class="links"><a class="tag" href="https://doi.org/10.1109/TMC.2021.3064374" target="_blank" rel="noopener">doi:10.1109/TMC.2021.3064374</a></span>
+      </li>
+      <li>
+        <span class="t">Impact of Varying Radio Power Density on Wireless Communications of RF Energy Harvesting Systems</span>
+        <span class="a">Yu Luo, <em>Lina Pu</em>, and Lei Lei</span>
+        <span class="v">IEEE Transactions on Communications, vol.&nbsp;69, no.&nbsp;3, pp.&nbsp;1960&ndash;1974, 2020.</span>
+        <span class="links"><a class="tag" href="https://doi.org/10.1109/TCOMM.2020.3040397" target="_blank" rel="noopener">doi:10.1109/TCOMM.2020.3040397</a></span>
+      </li>
+      <li>
+        <span class="t">A Nonlinear Recursive Model Based Optimal Transmission Scheduling in RF Energy Harvesting Wireless Communications</span>
+        <span class="a">Yu Luo, <em>Lina Pu</em>, Yanxiao Zhao, Wei Wang, and Qing Yang</span>
+        <span class="v">IEEE Transactions on Wireless Communications, vol.&nbsp;19, no.&nbsp;5, 2020.</span>
+        <span class="links"><a class="tag" href="https://doi.org/10.1109/TWC.2020.2973967" target="_blank" rel="noopener">doi:10.1109/TWC.2020.2973967</a></span>
+      </li>
+      <li>
+        <span class="t">Practical Issues of Energy Harvesting and Data Transmissions in Sustainable IoT</span>
+        <span class="a">Yu Luo and <em>Lina Pu</em></span>
+        <span class="v">IEEE Transactions on Sustainable Computing, 2020.</span>
+      </li>
+      <li>
+        <span class="t">RF Energy Harvesting Wireless Communications: RF Environment, Device Hardware and Practical Issues</span>
+        <span class="a">Yu Luo, <em>Lina Pu</em>, Guodong Wang, and Yanxiao Zhao</span>
+        <span class="v">Sensors, vol.&nbsp;19, pp.&nbsp;3010&ndash;3037, 2019.</span>
+      </li>
+      <li>
+        <span class="t">DTER: Optimal Two-Step Dual Tunnel Energy Requesting for RF-Based Energy Harvesting Systems</span>
+        <span class="a">Yu Luo, <em>Lina Pu</em>, Yanxiao Zhao, Guodong Wang, and Min Song</span>
+        <span class="v">IEEE Internet of Things Journal, Special Issue on Wireless Energy Harvesting for the Internet of Things, pp.&nbsp;1&ndash;11, 2018.</span>
+      </li>
+    </ol>
+
+    <p style="font-size:.88rem;color:var(--muted);margin-top:22px;max-width:70ch">
+      A complete publication list is on the
+      <a href="https://sites.ua.edu/lpu/" target="_blank" rel="noopener">PI's departmental page</a>.
+    </p>
+  </div>
+</section>
+
+<!-- ============ PEOPLE ============ -->
+<section id="people">
+  <div class="wrap">
+    <span class="kicker">People</span>
+    <h2>Project team</h2>
+
+    <div class="people">
+      <div class="person">
+        <img src="images/lina-pu.jpg" alt="Lina Pu" width="538" height="538">
+        <div>
+          <h3>Lina Pu</h3>
+          <p class="role">Principal Investigator</p>
+          <p class="aff">Department of Computer Science<br>The University of Alabama</p>
+          <p style="margin-bottom:0">Works on passive and battery&#8209;free wireless communication, energy harvesting networks, and the security questions that come with them. This CRII award established the malicious energy attack threat model that her later work on passive systems continues to build on.</p>
+        </div>
+      </div>
+
+      <div class="person">
+        <img src="images/long-li.jpg" alt="Long Li" width="600" height="600">
+        <div>
+          <h3>Long Li</h3>
+          <p class="role">Graduate researcher, funded GRA</p>
+          <p class="aff">August 2019 to August 2024<br>Dissertation: <em>Secure Networking and Efficient Computing in Sustainable IoT</em></p>
+          <ul class="wins">
+            <li id="ll-now">Now an AI Application Engineer at Mercator Ocean International.</li>
+            <li>Winner, 2024 UPE Graduate Student Award.</li>
+            <li>Winner, 2023 CS Outstanding Graduate Researcher Award.</li>
+            <li>Finalist, 2023 Three&#8209;Minute Thesis competition.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION & OUTREACH ============ -->
+<section id="outreach" class="alt">
+  <div class="wrap">
+    <span class="kicker">Education &amp; Outreach</span>
+    <h2>Showing middle schoolers a device with no battery</h2>
+    <p class="sub">Battery&#8209;free IoT turns out to be an unusually good demonstration: the technology is genuinely surprising, and it needs no explanation of what a battery is for.</p>
+
+    <div class="grid-2" style="align-items:start;gap:44px;margin-bottom:40px">
+      <div class="measure">
+        <p>The project team took battery&#8209;free IoT hardware to the MathCounts&#8209;Tuscaloosa STEM demonstrations in 2023 and 2024, showing regional middle&#8209;school students devices that run on scavenged radio energy. The aim was to spark interest in computer science careers, with particular attention to students from groups underrepresented in the field.</p>
+        <p>Material generated by the research also fed back into teaching, integrated into courses on computer security and wireless networks at the University of Alabama.</p>
+      </div>
+      <div class="card">
+        <span class="num">Three-Minute Thesis</span>
+        <h3>Explaining the work in 180 seconds</h3>
+        <p>Long Li reached the finals of the University's 2023 Three&#8209;Minute Thesis competition, condensing a dissertation on secure networking and efficient computing in sustainable IoT into a single talk for a general audience.</p>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <figure class="tile">
+        <img src="images/p1-mathcounts-2023.jpg" alt="MathCounts STEM demonstration with middle-school students, 2023" width="900" height="675">
+        <figcaption><b>MathCounts STEM Demo</b>February 2023</figcaption>
+      </figure>
+      <figure class="tile">
+        <img src="images/p2-3mt-talk.jpg" alt="Long Li presenting at the Three-Minute Thesis competition" width="900" height="675">
+        <figcaption><b>Three&#8209;Minute Thesis final</b>November 2023</figcaption>
+      </figure>
+      <figure class="tile">
+        <img src="images/p3-3mt-pi.jpg" alt="Long Li with the PI at the Three-Minute Thesis competition" width="900" height="675">
+        <figcaption><b>At the 3MT competition</b>November 2023</figcaption>
+      </figure>
+      <figure class="tile">
+        <img src="images/p4-mathcounts-2024.jpg" alt="Students gathered around a battery-free IoT demonstration, 2024" width="900" height="675">
+        <figcaption><b>Battery&#8209;free IoT demo</b>February 2024</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Acknowledgment</h4>
+        <p class="ack">This material is based upon work supported by the National Science Foundation under Grant No.&nbsp;2051356. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the National Science Foundation.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="foot-links">
+          <li>Lina Pu, Principal Investigator</li>
+          <li><a href="mailto:lina.pu@ua.edu">lina.pu@ua.edu</a></li>
+          <li>Department of Computer Science</li>
+          <li>The University of Alabama, Tuscaloosa, AL</li>
+          <li style="margin-top:12px"><a href="https://www.nsf.gov/awardsearch/show-award?AWD_ID=2051356" target="_blank" rel="noopener">NSF Award 2051356 &#8599;</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; <span id="yr">2026</span> Lina Pu, The University of Alabama.</span>
+      <span>NSF CRII &middot; CISE/CCF &middot; Aug 2020 &ndash; Oct 2023 &middot; Completed</span>
+      <span>Last updated August 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var nsf=document.getElementById('nsf-logo');
+  function hideNsf(){ if(nsf && nsf.parentElement) nsf.parentElement.style.display='none'; }
+  if(nsf){
+    if(nsf.complete && nsf.naturalWidth===0){hideNsf();}
+    else{nsf.addEventListener('error',hideNsf);}
+  }
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  var links=[].slice.call(document.querySelectorAll('.nav ul a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){l.classList.toggle('on', l.getAttribute('href')==='#'+e.target.id);});
+      }
+    });
+  },{rootMargin:'-68px 0px -70% 0px',threshold:0});
+  secs.forEach(function(s){io.observe(s);});
+});
+</script>
+</body>
+</html>
